@@ -1,4 +1,4 @@
-name: Release
+name: Build
 
 on:
   pull_request:
@@ -6,13 +6,13 @@ on:
     branches:
       - main
 
+# Only builds and tests: the packages DeckyReloaded uses are published from upstream, not from this fork.
 permissions:
-  id-token: write
-  contents: write
+  contents: read
 
 jobs:
   release:
-    name: Release
+    name: Build and test
     runs-on: ubuntu-22.04
     steps:
       - name: Setup | Checkout
@@ -24,13 +24,8 @@ jobs:
         with:
           node-version: 24
       - name: Setup | Dependencies
-        run: npm i -g pnpm && pnpm i --frozen-lockfile
+        run: npm i -g pnpm@10.34.10 && pnpm i --frozen-lockfile
       - name: Build
         run: pnpm run build
       - name: Test
         run: pnpm run test
-      - name: Release
-        if: github.event_name != 'pull_request'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pnpm exec semantic-release
