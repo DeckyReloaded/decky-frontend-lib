@@ -16,37 +16,63 @@ export function pickClassVersion(versions: number[], clstamp: string | undefined
   return newest;
 }
 
+/** Every class name in the document's style sheets; sheets that cannot be read are skipped. */
+export function cssClasses(doc: { styleSheets: ArrayLike<any> } | undefined = globalThis.document): Set<string> {
+  const out = new Set<string>();
+  for (const sheet of Array.from(doc?.styleSheets ?? [])) {
+    let rules: ArrayLike<{ cssText: string }>;
+    try {
+      rules = sheet.cssRules;
+    } catch {
+      continue; // another origin's sheet
+    }
+    for (const rule of Array.from(rules ?? [])) {
+      for (const m of rule.cssText.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) out.add(m[1]);
+    }
+  }
+  return out;
+}
+
 /**
  * Returns a function that repairs a static table against Steam's live class modules (unminified
- * name -> hashed class): hashes that no longer exist are replaced and names missing from the table
- * are added, both from the live modules that share the most names with the table.
+ * name -> hashed class). A hash is replaced only when it is in no live class module and not in
+ * `css` (the live style sheets' classes, read once and only then), and only from a module that
+ * clearly is the table's: it has most of the table's names. That module also adds the names the
+ * table lacks. A hash that exists live is never overwritten.
  */
-export function createClassFiller(live: ClassTable[]): (table: ClassTable | undefined) => any {
+export function createClassFiller(
+  live: ClassTable[],
+  css: () => Iterable<string> = () => [],
+): (table: ClassTable | undefined) => any {
   const known = new Set<string>();
   for (const m of live) for (const v of Object.values(m)) for (const c of v.split(' ')) known.add(c);
+  let cssRead = false;
+  const isLive = (c: string) => {
+    if (known.has(c)) return true;
+    if (!cssRead) {
+      cssRead = true;
+      for (const k of css()) known.add(k);
+    }
+    return known.has(c);
+  };
 
   return (table) => {
     const out: ClassTable = { ...(table ?? {}) };
     const names = Object.keys(out);
     if (!live.length || !names.length) return out;
 
-    const ranked = live
+    const same = live
       .map((m) => ({ m, overlap: names.filter((n) => n in m).length }))
-      .filter((r) => r.overlap >= Math.min(2, names.length))
+      .filter((r) => r.overlap * 2 > names.length)
       .sort((a, b) => b.overlap - a.overlap);
-    if (!ranked.length) return out;
+    if (!same.length) return out;
 
     for (const name of names) {
-      if (out[name].split(' ').every((c) => known.has(c))) continue;
-      const source = ranked.find((r) => typeof r.m[name] == 'string');
+      if (out[name].split(' ').every(isLive)) continue;
+      const source = same.find((r) => typeof r.m[name] == 'string');
       if (source) out[name] = source.m[name];
     }
-
-    // Only the best match adds names, and only when it clearly is the same module.
-    const best = ranked[0];
-    if (best.overlap * 2 >= names.length) {
-      for (const name in best.m) if (!(name in out)) out[name] = best.m[name];
-    }
+    for (const name in same[0].m) if (!(name in out)) out[name] = same[0].m[name];
     return out;
   };
 }

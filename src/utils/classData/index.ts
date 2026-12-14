@@ -1,6 +1,6 @@
 // GENERATED FILE DO NOT EDIT
 import { classMap } from '../../class-mapper';
-import { createClassFiller, pickClassVersion } from './runtime';
+import { createClassFiller, cssClasses, pickClassVersion } from './runtime';
 
 declare global {
   interface Window {
@@ -1651,7 +1651,7 @@ const mappings: Record<string, any> = {
   }
 };
 const data = mappings[pickClassVersion(Object.keys(mappings).map(k => parseInt(k)), window.CLSTAMP)];
-const fill = createClassFiller(classMap);
+const fill = createClassFiller(classMap, cssClasses);
 achievementClasses = fill(data["achievementClasses"]);
 achievementListClasses = fill(data["achievementListClasses"]);
 achievementPageClasses = fill(data["achievementPageClasses"]);

@@ -58,7 +58,7 @@ for (let version of versions) {
 
 let importerStr = `// GENERATED FILE DO NOT EDIT
 import { classMap } from '../../class-mapper';
-import { createClassFiller, pickClassVersion } from './runtime';
+import { createClassFiller, cssClasses, pickClassVersion } from './runtime';
 
 declare global {
   interface Window {
@@ -74,7 +74,7 @@ for (let classModName in classesStub) {
 importerStr += `
 const mappings: Record<string, any> = ${JSON.stringify(allMappings, null, 2)};
 const data = mappings[pickClassVersion(Object.keys(mappings).map(k => parseInt(k)), window.CLSTAMP)];
-const fill = createClassFiller(classMap);
+const fill = createClassFiller(classMap, cssClasses);
 `;
 
 for (let classModName in classesStub) {
