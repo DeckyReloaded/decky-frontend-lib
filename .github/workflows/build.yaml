@@ -5,8 +5,10 @@ on:
   push:
     branches:
       - main
+      - v4
 
-# Only builds and tests: the packages DeckyReloaded uses are published from upstream, not from this fork.
+# Only builds and tests: nothing is published to npm. DeckyReloaded vendors packed builds of main (5.x)
+# and v4 (4.16.x), see docs/upstream.md in decky-reloaded.
 permissions:
   contents: read
 
