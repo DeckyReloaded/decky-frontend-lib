@@ -64,13 +64,13 @@ try {
     NavigateToInvites: createNavigationFunction("Invites", win => win.Navigator),
     NavigateToChat: createNavigationFunction("Chat", win => win.Navigator),
     NavigateToLibraryTab: createNavigationFunction("LibraryTab", win => win.Navigator),
-    NavigateToLayoutPreview: Router.NavigateToLayoutPreview?.bind(Router),
+    NavigateToLayoutPreview: Router?.NavigateToLayoutPreview?.bind(Router),
     NavigateToSteamWeb: createNavigationFunction("NavigateToSteamWeb"),
     OpenSideMenu: createNavigationFunction("OpenSideMenu", win => win.MenuStore),
     OpenQuickAccessMenu: createNavigationFunction("OpenQuickAccessMenu", win => win.MenuStore),
     OpenMainMenu: createNavigationFunction("OpenMainMenu", win => win.MenuStore),
     CloseSideMenus: createNavigationFunction("CloseSideMenus", win => win.MenuStore),
-    OpenPowerMenu: Router.OpenPowerMenu?.bind(Router),
+    OpenPowerMenu: Router?.OpenPowerMenu?.bind(Router),
   } as Navigation;
 
   Object.assign(Navigation, newNavigation);

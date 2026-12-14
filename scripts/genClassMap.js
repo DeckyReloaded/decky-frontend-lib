@@ -50,13 +50,16 @@ console.log('Supported:', versions);
 
 let allMappings = {};
 for (let version of versions) {
-  const dta = (await import(`./data/generated/${process.argv[2]}.json`, {
+  const dta = (await import(`./data/generated/${version}.json`, {
     with: { type: 'json' },
   })).default;
   allMappings[version] = dta;
 }
 
 let importerStr = `// GENERATED FILE DO NOT EDIT
+import { classMap } from '../../class-mapper';
+import { createClassFiller, pickClassVersion } from './runtime';
+
 declare global {
   interface Window {
     CLSTAMP: string;
@@ -69,16 +72,13 @@ for (let classModName in classesStub) {
 }
 
 importerStr += `
-const mappings = ${JSON.stringify(allMappings, null, 2)};
-const ver = parseInt(window.CLSTAMP);
-// @ts-expect-error
-const targetVer = Object.keys(mappings).map(k => parseInt(k)).findLast(v => v <= ver);
-// @ts-expect-error
-const data = mappings[targetVer.toString()];
+const mappings: Record<string, any> = ${JSON.stringify(allMappings, null, 2)};
+const data = mappings[pickClassVersion(Object.keys(mappings).map(k => parseInt(k)), window.CLSTAMP)];
+const fill = createClassFiller(classMap);
 `;
 
 for (let classModName in classesStub) {
-  importerStr += `${classModName} = data["${classModName}"];\n`;
+  importerStr += `${classModName} = fill(data["${classModName}"]);\n`;
 }
 
 await writeFile(`../src/utils/classData/index.ts`, importerStr);

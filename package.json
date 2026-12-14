@@ -10,7 +10,7 @@
     "build": "shx rm -rf dist && tsc -b",
     "dev": "tsc -b -w",
     "docs": "typedoc --theme wiki-js --tsconfig ./tsconfig.json src/**/*",
-    "test": "echo 'No tests for now!'",
+    "test": "jest",
     "prepare": "husky install",
     "commit": "git-cz"
   },

@@ -9,6 +9,6 @@ export interface ToggleProps {
   navRef?: any; // TODO figure out what this is
 }
 
-export const Toggle = Object.values(CommonUIModule).find((mod: any) =>
+export const Toggle = Object.values(CommonUIModule ?? {}).find((mod: any) =>
   mod?.render?.toString?.()?.includes('.ToggleOff)'),
 ) as FC<ToggleProps>;

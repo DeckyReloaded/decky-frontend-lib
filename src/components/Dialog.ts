@@ -52,7 +52,7 @@ export interface DialogButtonProps extends DialogCommonProps, FooterLegendProps 
   onSubmit?(e: SubmitEvent): void;
 }
 
-const CommonDialogDivs = Object.values(CommonUIModule).filter(
+const CommonDialogDivs = Object.values(CommonUIModule ?? {}).filter(
   (m: any) => typeof m === 'object' && 
   (
     m?.render?.toString().includes('`div`,{') &&
@@ -76,7 +76,7 @@ const MappedDialogDivs = new Map(
 );
 
 // New
-export const DialogHeader = (Object.values(CommonUIModule).find((component: Module) => {
+export const DialogHeader = (Object.values(CommonUIModule ?? {}).find((component: Module) => {
   const str = component?.render?.toString?.();
   return (str?.includes("role:`heading`")) && (str.includes("(`DialogHeader`,"));
 })) as FC<DialogCommonProps>;
@@ -89,11 +89,11 @@ export const DialogBody = MappedDialogDivs.get('DialogBody') as FC<DialogCommonP
 export const DialogControlsSection = MappedDialogDivs.get('DialogControlsSection') as FC<DialogCommonProps>;
 export const DialogControlsSectionHeader = MappedDialogDivs.get('DialogControlsSectionHeader') as FC<DialogCommonProps>;
 
-export const DialogButtonPrimary = Object.values(CommonUIModule).find(
+export const DialogButtonPrimary = Object.values(CommonUIModule ?? {}).find(
   (mod: any) => mod?.render?.toString?.()?.includes('`DialogButton`,`_DialogLayout`,`Primary`'),
 ) as FC<DialogButtonProps>;
 
-export const DialogButtonSecondary = Object.values(CommonUIModule).find(
+export const DialogButtonSecondary = Object.values(CommonUIModule ?? {}).find(
   (mod: any) => mod?.render?.toString?.()?.includes('`DialogButton`,`_DialogLayout`,`Secondary`')
 ) as FC<DialogButtonProps>;
 

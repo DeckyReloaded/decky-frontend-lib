@@ -25,4 +25,5 @@ export type PanelSectionRowProps = Parameters<typeof PanelSectionRow>[0];
 // export const PanelSectionRow = Object.values(mod).filter(
 //   (exp: any) => !exp?.toString?.()?.includes('.PanelSection'),
 // )[0] as FC<PanelSectionRowProps>;
-export const PanelSectionRow = createDivWrapper(quickAccessControlsClasses.PanelSectionRow);
+export const PanelSectionRow = createDivWrapper?.(quickAccessControlsClasses?.PanelSectionRow) as ReturnType<typeof createDivWrapper>;
+if (!createDivWrapper) console.warn('[DFL] div wrapper not found, PanelSectionRow is undefined');

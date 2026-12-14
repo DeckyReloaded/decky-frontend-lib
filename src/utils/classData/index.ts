@@ -1,4 +1,7 @@
 // GENERATED FILE DO NOT EDIT
+import { classMap } from '../../class-mapper';
+import { createClassFiller, pickClassVersion } from './runtime';
+
 declare global {
   interface Window {
     CLSTAMP: string;
@@ -837,7 +840,7 @@ export let tabsClasses = {
 };
 
 
-const mappings = {
+const mappings: Record<string, any> = {
   "11255874": {
     "achievementClasses": {
       "ListTitle": "_1kKW4iW2soI- U94j0sTfTwQ-",
@@ -1647,34 +1650,31 @@ const mappings = {
     }
   }
 };
-const ver = parseInt(window.CLSTAMP);
-// @ts-expect-error
-const targetVer = Object.keys(mappings).map(k => parseInt(k)).findLast(v => v <= ver);
-// @ts-expect-error
-const data = mappings[targetVer.toString()];
-achievementClasses = data["achievementClasses"];
-achievementListClasses = data["achievementListClasses"];
-achievementPageClasses = data["achievementPageClasses"];
-appActionButtonClasses = data["appActionButtonClasses"];
-appDetailsClasses = data["appDetailsClasses"];
-basicAppDetailsSectionStylerClasses = data["basicAppDetailsSectionStylerClasses"];
-focusRingClasses = data["focusRingClasses"];
-footerClasses = data["footerClasses"];
-gamepadDialogClasses = data["gamepadDialogClasses"];
-gamepadLibraryClasses = data["gamepadLibraryClasses"];
-gamepadSliderClasses = data["gamepadSliderClasses"];
-libraryAssetImageClasses = data["libraryAssetImageClasses"];
-mainBrowserClasses = data["mainBrowserClasses"];
-mainMenuAppRunningClasses = data["mainMenuAppRunningClasses"];
-playSectionClasses = data["playSectionClasses"];
-quickAccessControlsClasses = data["quickAccessControlsClasses"];
-quickAccessMenuClasses = data["quickAccessMenuClasses"];
-scrollClasses = data["scrollClasses"];
-scrollPanelClasses = data["scrollPanelClasses"];
-searchBarClasses = data["searchBarClasses"];
-staticClasses = data["staticClasses"];
-steamSpinnerClasses = data["steamSpinnerClasses"];
-updaterFieldClasses = data["updaterFieldClasses"];
-vrDashboardClasses = data["vrDashboardClasses"];
-toastClasses = data["toastClasses"];
-tabsClasses = data["tabsClasses"];
+const data = mappings[pickClassVersion(Object.keys(mappings).map(k => parseInt(k)), window.CLSTAMP)];
+const fill = createClassFiller(classMap);
+achievementClasses = fill(data["achievementClasses"]);
+achievementListClasses = fill(data["achievementListClasses"]);
+achievementPageClasses = fill(data["achievementPageClasses"]);
+appActionButtonClasses = fill(data["appActionButtonClasses"]);
+appDetailsClasses = fill(data["appDetailsClasses"]);
+basicAppDetailsSectionStylerClasses = fill(data["basicAppDetailsSectionStylerClasses"]);
+focusRingClasses = fill(data["focusRingClasses"]);
+footerClasses = fill(data["footerClasses"]);
+gamepadDialogClasses = fill(data["gamepadDialogClasses"]);
+gamepadLibraryClasses = fill(data["gamepadLibraryClasses"]);
+gamepadSliderClasses = fill(data["gamepadSliderClasses"]);
+libraryAssetImageClasses = fill(data["libraryAssetImageClasses"]);
+mainBrowserClasses = fill(data["mainBrowserClasses"]);
+mainMenuAppRunningClasses = fill(data["mainMenuAppRunningClasses"]);
+playSectionClasses = fill(data["playSectionClasses"]);
+quickAccessControlsClasses = fill(data["quickAccessControlsClasses"]);
+quickAccessMenuClasses = fill(data["quickAccessMenuClasses"]);
+scrollClasses = fill(data["scrollClasses"]);
+scrollPanelClasses = fill(data["scrollPanelClasses"]);
+searchBarClasses = fill(data["searchBarClasses"]);
+staticClasses = fill(data["staticClasses"]);
+steamSpinnerClasses = fill(data["steamSpinnerClasses"]);
+updaterFieldClasses = fill(data["updaterFieldClasses"]);
+vrDashboardClasses = fill(data["vrDashboardClasses"]);
+toastClasses = fill(data["toastClasses"]);
+tabsClasses = fill(data["tabsClasses"]);

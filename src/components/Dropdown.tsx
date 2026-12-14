@@ -35,14 +35,14 @@ export interface DropdownProps {
   focusable?: boolean;
 }
 
-export const Dropdown = Object.values(CommonUIModule).find(
+export const Dropdown = Object.values(CommonUIModule ?? {}).find(
   (mod: any) => mod?.prototype?.SetSelectedOption && mod?.prototype?.BuildMenu,
 ) as FC<DropdownProps>;
 
 export interface DropdownItemProps extends DropdownProps, ItemProps {}
 
 const dropdownItemRegex = createPropListRegex(["dropDownControlRef", "description"], false);
-export const DropdownItemInternal = Object.values(CommonUIModule).find((mod: any) =>
+export const DropdownItemInternal = Object.values(CommonUIModule ?? {}).find((mod: any) =>
   mod?.toString && dropdownItemRegex.test(mod.toString()),
 ) as FC<DropdownItemProps>;
 
