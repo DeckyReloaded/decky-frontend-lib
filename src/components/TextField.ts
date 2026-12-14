@@ -24,6 +24,6 @@ export interface TextFieldProps extends HTMLAttributes<HTMLInputElement> {
   value?: string;
 }
 
-export const TextField = Object.values(CommonUIModule).find(
+export const TextField = Object.values(CommonUIModule ?? {}).find(
   (mod: Module) => mod?.validateUrl && mod?.validateEmail,
 ) as FC<TextFieldProps>;

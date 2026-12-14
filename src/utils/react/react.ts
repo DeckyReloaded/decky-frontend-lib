@@ -38,7 +38,7 @@ export function createPropListRegex(propList: string[], fromStart: boolean = tru
 let oldHooks = {};
 
 export let INTERNAL_HOOKS = (window.SP_REACT as any)?.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED?.ReactCurrentDispatcher
-    .current || Object.values((window.SP_REACT as any)?.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE).find((p: any) => p?.useEffect);
+    .current || Object.values((window.SP_REACT as any)?.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE ?? {}).find((p: any) => p?.useEffect);
 
 export function applyHookStubs(customHooks: any = {}): any {
   const hooks = INTERNAL_HOOKS;

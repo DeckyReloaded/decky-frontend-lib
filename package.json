@@ -1,6 +1,6 @@
 {
   "name": "@decky/ui",
-  "version": "4.16.4",
+  "version": "4.16.4-drl.1",
   "description": "A library for interacting with the Steam frontend in Decky plugins and elsewhere.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -10,7 +10,7 @@
     "build": "shx rm -rf dist && tsc -b",
     "dev": "tsc -b -w",
     "docs": "typedoc --theme wiki-js --tsconfig ./tsconfig.json src/**/*",
-    "test": "echo 'No tests for now!'",
+    "test": "jest",
     "prepare": "husky install",
     "commit": "git-cz"
   },

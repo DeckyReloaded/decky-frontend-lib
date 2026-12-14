@@ -9,7 +9,7 @@ export interface ButtonItemProps extends ItemProps {
   disabled?: boolean;
 }
 const buttonItemRegex = createPropListRegex(["highlightOnFocus", "childrenContainerWidth"], false);
-export const ButtonItem = Object.values(CommonUIModule).find(
+export const ButtonItem = Object.values(CommonUIModule ?? {}).find(
   (mod: any) =>
     (mod?.render?.toString && buttonItemRegex.test(mod.render.toString())) || 
     mod?.render?.toString?.().includes('childrenContainerWidth:"min"'),

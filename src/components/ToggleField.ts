@@ -10,7 +10,7 @@ export interface ToggleFieldProps extends ItemProps {
   onChange?(checked: boolean): void;
 }
 
-export const ToggleField = Object.values(CommonUIModule).find((mod: any) =>
+export const ToggleField = Object.values(CommonUIModule ?? {}).find((mod: any) =>
   // stable || beta as of oct 2 2024
   mod?.render?.toString?.()?.includes('ToggleField,fallback') || mod?.render?.toString?.()?.includes("ToggleField\",")
 ) as FC<ToggleFieldProps>;

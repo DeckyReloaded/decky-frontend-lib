@@ -158,3 +158,7 @@ export const IconsModule = findModuleByExport(
 );
 
 export const ReactRouter = findModuleByExport((e) => e.computeRootMatch);
+
+// Components built from these modules stay undefined instead of breaking the whole import.
+if (!CommonUIModule) console.warn('[DFL] common UI module not found, its components are undefined');
+if (!ReactRouter) console.warn('[DFL] react-router module not found, useParams is undefined');
