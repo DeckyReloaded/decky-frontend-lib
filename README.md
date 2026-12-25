@@ -1,5 +1,12 @@
 # Decky Frontend Library
 
+> **This is a modified copy**, made for [DeckyReloaded](https://github.com/DeckyReloaded/decky-reloaded) and not
+> supported by the Decky team. It is based on `@decky/ui` 5.0.4 and was changed in December 2026: lookups survive a
+> missing Steam module, and class names are repaired at runtime after a Steam update. Names and types are the same.
+> Plugins should use [`@decky/ui`](https://www.npmjs.com/package/@decky/ui) from npm. Report problems with this copy to
+> [DeckyReloaded](https://github.com/DeckyReloaded/decky-reloaded/issues), not to Decky.
+> The rest of this page is the original README.
+
 Library used to develop plugins used for use with [decky-loader](https://github.com/SteamDeckHomebrew/decky-loader).
 
 ## Decky Loader Discord [![Chat](https://img.shields.io/discord/960281551428522045?color=%235865F2&label=discord)](https://deckbrew.xyz/discord)

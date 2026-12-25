@@ -5,24 +5,23 @@ on:
   push:
     branches:
       - main
-      - v4
 
-# Only builds and tests: nothing is published to npm. DeckyReloaded vendors packed builds of main (5.x)
-# and v4 (4.16.x), see docs/upstream.md in decky-reloaded.
+# Only builds and tests: nothing is published to npm. DeckyReloaded vendors a packed build of main, see
+# docs/upstream.md in decky-reloaded.
 permissions:
   contents: read
 
 jobs:
   release:
     name: Build and test
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Setup | Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Setup | Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
       - name: Setup | Dependencies
